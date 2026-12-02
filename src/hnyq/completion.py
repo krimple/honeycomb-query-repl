@@ -34,7 +34,7 @@ def find_dataset(full_text: str, schema: Schema, default: str) -> str:
     for a, b in zip(tokens, tokens[1:]):
         if a.kind == "word" and a.upper == "FROM" and b.kind in ("word", "ident", "string"):
             name = b.text if b.kind == "word" else b.value
-            if name == ALL_DATASETS or schema.known_dataset(name):
+            if schema.known_dataset(name):
                 return name
     return default
 

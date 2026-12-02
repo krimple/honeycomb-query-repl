@@ -117,3 +117,13 @@ def test_heatmap_runs_with_series_and_raw_prints_the_result(server, capsys):
     s.execute("SELECT COUNT FROM web;")
     run = [b for m, p, b in server.requests if m == "POST" and p.startswith("/1/query_results")][0]
     assert run["disable_series"] is True
+
+
+def test_use_command_switches_default_dataset(server, capsys):
+    from hnyq.repl import _meta
+
+    s = make_session(server)
+    assert _meta(s, "\\use web") and s.dataset == "web"
+    assert _meta(s, "\\use __all__") and s.dataset == "__all__"
+    assert _meta(s, "\\use nope") and s.dataset == "__all__"
+    assert "unknown dataset" in capsys.readouterr().err

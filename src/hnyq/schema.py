@@ -42,7 +42,7 @@ class Schema:
             return self._datasets or []
 
     def known_dataset(self, slug: str | None) -> bool:
-        return bool(slug) and slug in {s for s, _ in self.datasets()}
+        return bool(slug) and (slug == ALL_DATASETS or slug in {s for s, _ in self.datasets()})
 
     def columns(self, dataset: str | None) -> list[Column]:
         if not dataset or not self.client:
